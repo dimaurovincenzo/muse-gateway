@@ -1,0 +1,40 @@
+[Unit]
+Description=Muse Gateway: HTTP API for Muse (one token = one side chat) via the Muse Gadget SDK
+After=network-online.target musegadget.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# root: needed only to read the Muse Gadget SDK pairing (/var/lib/musegadget, 0700 root)
+User=root
+EnvironmentFile=/etc/muse-gateway/gateway.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/muse-gateway/venv/bin/muse-gateway
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+StateDirectory=muse-gateway
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/muse-gateway
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+MemoryMax=400M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

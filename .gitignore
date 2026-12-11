@@ -1,0 +1,21 @@
+# segreti e dati runtime: mai nel repo
+.env
+*.env
+!.env.example
+*.token
+tokens/
+*.db
+*.db-*
+*.sqlite*
+data/
+logs/
+*.log
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+dist/
+build/

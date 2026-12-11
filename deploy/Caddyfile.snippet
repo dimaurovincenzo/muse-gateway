@@ -1,0 +1,10 @@
+# Put this INSIDE your existing site block (e.g. your-host.example.com), before the default `handle`.
+# It publishes only the API (port 8790). Never expose the admin listener (8791) or /metrics.
+	handle_path /muse-api/* {
+		request_body {
+			max_size 16MB
+		}
+		reverse_proxy 127.0.0.1:8790 {
+			flush_interval -1
+		}
+	}

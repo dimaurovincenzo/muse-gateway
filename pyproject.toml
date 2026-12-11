@@ -1,0 +1,52 @@
+[project]
+name = "muse-gateway"
+version = "0.1.0"
+description = "HTTP API gateway for Muse via the Muse Gadget SDK: one API token = one isolated Muse side chat"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+  "aiohttp>=3.9",
+  "prometheus-client>=0.20",
+  "pillow>=10",
+  # musegadget is installed separately from facebookincubator/muse-gadget-sdk (see deploy/install.sh)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+muse-gateway = "muse_gateway.app:main"
+muse-gateway-admin = "muse_gateway.admin_cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+muse_gateway = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "BLE"]
+ignore = ["E501", "B008", "UP007"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = ["musegadget.*"]
+follow_imports = "skip"
