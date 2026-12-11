@@ -34,6 +34,11 @@ owner's main Muse chat and from every other token. Muse keeps the conversation h
 
 ## Architecture
 
+
+<p align="center">
+  <img src="docs/assets/explainer.png" alt="Muse Gateway: how it works — one API token equals one isolated Muse side chat" width="900">
+</p>
+
 ```mermaid
 flowchart LR
   C[Client service<br/>curl / OpenAI SDK] -- HTTPS --> P[Reverse proxy<br/>Caddy, TLS]
